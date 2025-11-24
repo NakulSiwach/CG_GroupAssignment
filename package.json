@@ -1,0 +1,20 @@
+{
+  "name": "cg-group-assignment",
+  "version": "1.0.0",
+  "description": "Computer Graphics Assignment - Lighting, Texture Mapping, and Rube Goldberg Machine Animation",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["webgl", "three.js", "computer-graphics", "animation"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.159.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CG Group Assignment - A3 & A4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+        
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 350px;
+            max-height: 90vh;
+            overflow-y: auto;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        
+        #controls h2 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 5px;
+        }
+        
+        #controls h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #2196F3;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+        
+        .control-item {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .key {
+            display: inline-block;
+            background: #333;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-right: 5px;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        button.secondary {
+            background: #2196F3;
+        }
+        
+        button.secondary:hover {
+            background: #0b7dda;
+        }
+        
+        .toggle-btn {
+            width: 100%;
+            margin: 5px 0;
+        }
+        
+        #mode-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        
+        .status-item {
+            margin: 5px 0;
+        }
+        
+        .status-label {
+            color: #888;
+            margin-right: 10px;
+        }
+        
+        .status-value {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Scrollbar styling */
+        #controls::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #controls::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        #controls::-webkit-scrollbar-thumb {
+            background: #4CAF50;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div id="controls">
+        <h2>🎮 Controls</h2>
+        
+        <div class="control-group">
+            <button id="toggleA3" class="toggle-btn">Switch to A4 Mode</button>
+            <button id="resetCamera" class="toggle-btn secondary">Reset Camera</button>
+        </div>
+        
+        <h3>A3 - Lighting & Textures</h3>
+        <div class="control-group">
+            <div class="control-item"><span class="key">S</span> Toggle Shading (Gouraud/Phong)</div>
+            <div class="control-item"><span class="key">1</span> Toggle Light 1</div>
+            <div class="control-item"><span class="key">2</span> Toggle Light 2</div>
+            <div class="control-item"><span class="key">3</span> Toggle Light 3</div>
+            <div class="control-item"><span class="key">L</span> Show/Hide All Lights</div>
+            <div class="control-item"><span class="key">T</span> Cycle Texture (None/Checker/Wood)</div>
+            <div class="control-item"><span class="key">M</span> Cycle Mapping (Spherical/Cylindrical)</div>
+        </div>
+        
+        <h3>Material Properties</h3>
+        <div class="control-group">
+            <div class="control-item"><span class="key">K</span> Increase Shininess</div>
+            <div class="control-item"><span class="key">J</span> Decrease Shininess</div>
+            <div class="control-item"><span class="key">D</span> Increase Diffuse</div>
+            <div class="control-item"><span class="key">F</span> Decrease Diffuse</div>
+            <div class="control-item"><span class="key">R</span> Increase Specular</div>
+            <div class="control-item"><span class="key">E</span> Decrease Specular</div>
+        </div>
+        
+        <h3>A4 - Animation</h3>
+        <div class="control-group">
+            <div class="control-item"><span class="key">SPACE</span> Start/Pause Animation</div>
+            <div class="control-item"><span class="key">ENTER</span> Reset Animation</div>
+            <div class="control-item"><span class="key">C</span> Toggle Camera Mode</div>
+            <div class="control-item"><span class="key">4</span> Toggle Fixed Point Light</div>
+            <div class="control-item"><span class="key">5</span> Toggle Directional Spotlight</div>
+            <div class="control-item"><span class="key">6</span> Toggle Moving Spotlight</div>
+        </div>
+        
+        <h3>Camera Controls</h3>
+        <div class="control-group">
+            <div class="control-item"><span class="key">↑↓←→</span> Rotate Camera</div>
+            <div class="control-item"><span class="key">Mouse Drag</span> Orbit Camera (Mode 1)</div>
+            <div class="control-item"><span class="key">Mouse Wheel</span> Zoom In/Out</div>
+        </div>
+    </div>
+    
+    <div id="mode-indicator">
+        <div class="status-item">
+            <span class="status-label">Mode:</span>
+            <span class="status-value" id="current-mode">A3 - Lighting</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Shading:</span>
+            <span class="status-value" id="shading-mode">Gouraud</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Camera:</span>
+            <span class="status-value" id="camera-mode">Orbital</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Animation:</span>
+            <span class="status-value" id="animation-status">Stopped</span>
+        </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
